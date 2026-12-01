@@ -67,7 +67,8 @@ timeline. Linux first (decisions.md, "Scope").
     request; not yet built on Linux, and opening a real plugin's editor is
     the author's
 12. [ ] UMP groups and arrangement (Umpire): tracks over group ranges,
-    clip references with transforms -- *a question for P2 now (below)*
+    clip references with transforms -- *was a question for P2; with the
+    plugin deprioritized (2026-12-01), the app's again, if it comes back*
 13. [ ] ~~First useful version (Umpire): record from KeyEDO, edit, play to
     plugin and hardware, save/reopen~~ -- *replaced by the plugin, P2 to P5*
 
@@ -75,6 +76,12 @@ timeline. Linux first (decisions.md, "Scope").
 standalone milestones after 11 are replaced: 13 to 18, T1, S1, S2 and R1 to
 R6 won't be built. `umpire-daw` stays as it is, the test bed for the clip
 model and the grid. The sections below are kept as the record.
+
+**Since 2026-12-01 the app is the product again** (decisions.md, "The app
+goes on" and "The plugin deprioritized"): the plugin's milestones are
+deprioritized, kept below but not worked on. Which of the replaced
+standalone milestones (12 to 18, T1, S1, S2, R1 to R6) come back, and in
+what order, is to agree with the author before the app's next milestone.
 
 ## Replaced: plugin routing (proposed, not built)
 
@@ -123,12 +130,18 @@ tempo map to line up with them.
 - Later: the tempo map as MIDI 2.0 Flex Data (or in a MIDI Clip File),
   once another DAW imports it
 
-## Umpire as a plugin (decided 2026-11-18)
+## Umpire as a plugin (decided 2026-11-18; deprioritized 2026-12-01)
+
+**Deprioritized 2026-12-01** (decisions.md, "The plugin deprioritized"):
+the author found the plugin a dead end. These milestones stay open as they
+were, not dropped, but aren't worked on; the checks left in hosts and PR's
+question wait. The plugin keeps building and its headless tests keep
+passing, since it shares `src/App` and `src/Ui` with the app.
 
 Proposed and decided 2026-11-18 (docs/plugin-version.md; decisions.md,
 "Umpire as a plugin"): Umpire as a CLAP instrument in REAPER, Bitwig or
 Ardour, opening the MIDI 2.0 input and hosting the synth itself, so the
-notes never pass through the host. It replaces milestones 13 to 18, T1, S1,
+notes never pass through the host. It replaced milestones 13 to 18, T1, S1,
 S2 and R1 to R6.
 
 - P1. [x] The spike: one input, one hosted synth, one clip recorded with

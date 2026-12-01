@@ -45,11 +45,13 @@ windows and is silent; don't touch the windows or play MIDI while it runs.
 ## The docs
 
 Start with [docs/decisions.md](docs/decisions.md) (what's decided, and the
-working method) and [MILESTONES.md](MILESTONES.md). Since 2026-11-18 the
-product is the plugin (`src/Plugin`, `Umpire.clap` and `Umpire.vst3`):
-Umpire as an instrument inside REAPER, Bitwig or Ardour
-([docs/plugin-version.md](docs/plugin-version.md), milestones P2 to P5).
-The `umpire-daw` app goes on beside it (decisions.md, "The app goes on").
+working method) and [MILESTONES.md](MILESTONES.md). The product is the
+`umpire-daw` app (decisions.md, "The app goes on"). The plugin
+(`src/Plugin`, `Umpire.clap` and `Umpire.vst3`), Umpire as an instrument
+inside REAPER, Bitwig or Ardour, was the product from 2026-11-18 and is
+deprioritized since 2026-12-01 (decisions.md, "The plugin deprioritized";
+[docs/plugin-version.md](docs/plugin-version.md)): kept, still building,
+not worked on.
 Then, as needed:
 
 - [docs/naming.md](docs/naming.md): product name, binary, IDs, namespace.

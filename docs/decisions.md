@@ -579,7 +579,8 @@ most of a DAW. In short:
 - **First a one-day spike** (P1), checked in REAPER, Bitwig and Ardour on
   both platforms. If it fails in REAPER and Bitwig, the standalone plan
   goes on.
-- **Decided:** the plugin is the product. Its milestones are P2 to P5
+- **Decided:** the plugin is the product (since 2026-12-01 it isn't: "The
+  plugin deprioritized", below). Its milestones are P2 to P5
   (MILESTONES.md). The standalone milestones 13 to 18, the tempo map and
   stem export (T1, S1, S2) and plugin routing (R1 to R6) are replaced, not
   built; milestone 12 becomes a question for P2. `umpire-daw` stays, as it
@@ -699,7 +700,28 @@ Not settled yet, to agree with the author before the app's next milestone:
   tempo map and stem export T1, S1, S2, plugin routing R1 to R6), and in
   what order.
 - **What happens to the plugin's milestones** left (P5, PR, HE): go on
-  beside the app, or pause.
+  beside the app, or pause. *Answered 2026-12-01 (below): they pause.*
+
+## The plugin deprioritized (decided 2026-12-01)
+
+The author: **the plugin is a dead end.** The app (`umpire-daw`) is the
+product again; the plugin is no longer worked on, but nothing about it is
+removed:
+- **Its milestones stay in MILESTONES.md**, open as they were (P2 to P5,
+  AU, PR, HE, NE), marked deprioritized, not dropped. The checks left in
+  hosts aren't needed to go on, and PR's pre-roll question isn't to be
+  settled now.
+- **Its code stays** (`src/Plugin`, `Umpire.clap`, `Umpire.vst3`,
+  `Umpire.component`), and [plugin-version.md](plugin-version.md) stays
+  as the record. Since it shares `src/App` and `src/Ui` with the app, it
+  keeps building and its headless tests keep passing; app work doesn't
+  have to add anything to it beyond that.
+- **What the plugin brought to the shared code stays the app's**: the
+  lane and grid work, Z1's zoom, HE's hearing notes while editing, uw-core's
+  `NoteEffectChain`.
+- **Still open, before the app's next milestone**: which of the replaced
+  standalone milestones come back (12 to 18, T1, S1, S2, R1 to R6), and in
+  what order ("The app goes on", above).
 
 ## Deferred
 

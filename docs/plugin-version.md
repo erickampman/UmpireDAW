@@ -1,5 +1,9 @@
 # Umpire as a plugin
 
+**Deprioritized 2026-12-01** (decisions.md, "The plugin deprioritized"):
+the author found the plugin a dead end; the app is the product. This doc,
+the code and the milestones are kept as they are.
+
 **Decided 2026-11-18** (decisions.md, "Umpire as a plugin"). Proposed on
 the Mac the same day; the spike (P1) was built and checked headless there,
 then checked by the author in REAPER and Bitwig on both platforms and in
