@@ -214,6 +214,26 @@ On the Linux PC (GCC 15.2, X11), 2026-10-23:
   (Space) while it had focus. The idle check now says how many times the view
   changed and how many MIDI messages arrived.
 
+On the Mac (Cocoa, scale factor 2), 2026-12-02, run by the author after
+milestone 13 passed there: the track view's self-test, 0 failures; the
+grid window's scale checks (opening in the worked-out scale, a scale
+chosen in it, undo) pass. The grid window's first two redraw checks
+failed (61 frames in its first idle 1.5 s; 0 for a move over the canvas),
+the Mac-only failures known since P3 (its later idle check passed: 0 in
+1 s). Run again with the pointer away from the windows: ctest passed;
+those two passed, and the grid window's last check, "idle again
+afterwards", failed instead (41 frames in 1 s). A different redraw check
+failing each run, at about 40 frames a second, looks like real input
+reaching the window (a motion over an ImGui panel owes frames), not a
+redraw loop. So the grid's three idle checks now say what real input
+reached the window while they counted (motions, button events, scrolls,
+keys, resizes; `Probe::windowInput`, counted at the top of `GridCanvas`'s
+handlers, also under View > Diagnostics), as the track view's say what
+MIDI arrived: frames with input are the Mac in use, frames with none an
+expose or a loop. Run a third time with them (the author, the same day):
+the whole self-test passed, 0 failures, each idle check 0 frames with no
+input.
+
 ## Still to do, by the author
 
 - **Build and run on the Mac.**

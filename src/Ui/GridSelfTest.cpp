@@ -135,6 +135,25 @@ struct GridSelfTest {
         return panels.framesDrawn() - before;
     }
 
+    // Frames drawn in `ms` with no input from the test, and, for the check's
+    // detail, the real input that reached the window meanwhile. Frames with
+    // input point at the pointer or a key (the Mac in use); frames with none,
+    // at an expose or a redraw loop.
+    struct Idle {
+        std::uint64_t frames;
+        std::string   input;
+    };
+    Idle idleFor(int ms) {
+        const Probe::WindowInput before = probe.windowInput;
+        const auto               frames = framesDuring(ms);
+        const Probe::WindowInput& now   = probe.windowInput;
+        const auto count = [](int n, const char* what) { return std::to_string(n) + " " + what; };
+        return {frames, "the window got " + count(now.motions - before.motions, "motions, ") +
+                            count(now.buttons - before.buttons, "button events, ") +
+                            count(now.scrolls - before.scrolls, "scrolls, ") +
+                            count(now.keys - before.keys, "keys, ") + count(now.resizes - before.resizes, "resizes")};
+    }
+
     void run() {
         pump(600);
         std::printf("      scale factor %.2f, window %ux%u, ImGui %s\n", window.getScaleFactor(), window.getWidth(),
@@ -143,12 +162,13 @@ struct GridSelfTest {
 
         // --- redraws
         {
-            const auto idle = framesDuring(1500);
-            check("no frames while idle (on demand)", idle == 0, std::to_string(idle) + " in 1.5 s");
+            const auto idle = idleFor(1500);
+            check("no frames while idle (on demand)", idle.frames == 0,
+                  std::to_string(idle.frames) + " in 1.5 s; " + idle.input);
             motion(cellX(10), cellY(70));   // a move over the canvas: the hover row
-            const auto hover = framesDuring(300);
-            check("a move over the canvas draws a few frames, then stops", hover >= 1 && hover <= 4,
-                  std::to_string(hover));
+            const auto hover = idleFor(300);
+            check("a move over the canvas draws a few frames, then stops", hover.frames >= 1 && hover.frames <= 4,
+                  std::to_string(hover.frames) + "; then " + hover.input);
         }
 
         // --- a click on the canvas
@@ -475,8 +495,8 @@ struct GridSelfTest {
             pump(150);
         }
 
-        const auto idle = framesDuring(1000);
-        check("idle again afterwards", idle == 0, std::to_string(idle) + " in 1 s");
+        const auto idle = idleFor(1000);
+        check("idle again afterwards", idle.frames == 0, std::to_string(idle.frames) + " in 1 s; " + idle.input);
         std::printf("%s: %d failure%s; %llu frames drawn in all; longest app.idle() %.1f ms\n",
                     failures == 0 ? "OK" : "FAILED", failures, failures == 1 ? "" : "s",
                     static_cast<unsigned long long>(panels.framesDrawn()), longestIdleMs);

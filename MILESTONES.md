@@ -69,8 +69,10 @@ timeline. Linux first (decisions.md, "Scope").
 12. [ ] UMP groups and arrangement (Umpire): tracks over group ranges,
     clip references with transforms -- *was a question for P2; with the
     plugin deprioritized (2026-12-01), the app's again, if it comes back*
-13. [ ] ~~First useful version (Umpire): record from KeyEDO, edit, play to
-    plugin and hardware, save/reopen~~ -- *replaced by the plugin, P2 to P5*
+13. [ ] First useful version (Umpire): record from KeyEDO, edit, play to
+    plugin and hardware, save/reopen -- *replaced by the plugin 2026-11-18,
+    back with the app 2026-12-01. Done on the Mac by the author 2026-12-02:
+    it works. Left: Linux.*
 
 **Decided 2026-11-18: Umpire as a plugin** (decisions.md; below). The
 standalone milestones after 11 are replaced: 13 to 18, T1, S1, S2 and R1 to

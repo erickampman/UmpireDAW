@@ -281,6 +281,7 @@ void GridCanvas::onNanoDisplay() {
 // default passes it to the subwidgets); the canvas handles what's left.
 
 bool GridCanvas::onMouse(const MouseEvent& ev) {
+    ++probe.windowInput.buttons;
     // A click takes the keyboard: embedded in a host's window (the plugin),
     // the view isn't given it otherwise, and the host keeps the grid's keys.
     if (ev.press) getWindow().focus();
@@ -357,6 +358,7 @@ bool GridCanvas::onMouse(const MouseEvent& ev) {
 }
 
 bool GridCanvas::onMotion(const MotionEvent& ev) {
+    ++probe.windowInput.motions;
     const bool  taken = NanoTopLevelWidget::onMotion(ev);
     const float x = static_cast<float>(ev.pos.getX()) / sf(), y = static_cast<float>(ev.pos.getY()) / sf();
     if (band != nullptr && !taken && (bandPressed || (drag == Drag::None && y >= bandY() && y < bandY() + bandH()))) {
@@ -421,6 +423,7 @@ bool GridCanvas::onMotion(const MotionEvent& ev) {
 // two-finger drag keeps to the axis it started on (Ui/ScrollAxis.h), and over
 // the keys it only scrolls the rows.
 bool GridCanvas::onScroll(const ScrollEvent& ev) {
+    ++probe.windowInput.scrolls;
     if (NanoTopLevelWidget::onScroll(ev)) return true;
     if (band != nullptr) {
         const float x = static_cast<float>(ev.pos.getX()) / sf(), y = static_cast<float>(ev.pos.getY()) / sf();
@@ -478,6 +481,7 @@ void GridCanvas::clampScrollX() {
 }
 
 bool GridCanvas::onKeyboard(const KeyboardEvent& ev) {
+    ++probe.windowInput.keys;
     if (NanoTopLevelWidget::onKeyboard(ev)) return true;
     if (!ev.press) return false;
 #ifdef __APPLE__
@@ -517,6 +521,7 @@ bool GridCanvas::onKeyboard(const KeyboardEvent& ev) {
 }
 
 void GridCanvas::onResize(const ResizeEvent& ev) {
+    ++probe.windowInput.resizes;
     NanoTopLevelWidget::onResize(ev);
     imgui->setSize(ev.size);   // the ImGui panels always cover the window
 }

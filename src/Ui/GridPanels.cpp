@@ -290,6 +290,8 @@ void GridPanels::inspector(float W, float H) {
             ImGui::Text("Presses: canvas %d, ImGui %d", probe.canvasPresses, probe.imguiPresses);
             ImGui::Text("Keys: canvas %d, ImGui %d", probe.canvasKeys, probe.imguiKeys);
             ImGui::Text("Scrolls: canvas %d, ImGui %d", probe.canvasScrolls, probe.imguiScrolls);
+            ImGui::Text("Window input: %d motions, %d resizes", probe.windowInput.motions,
+                        probe.windowInput.resizes);
             ImGui::Text("ImGui %s", IMGUI_VERSION);
         }
         endSection();
