@@ -33,6 +33,12 @@ public:
     // play. Destinations whose id is one of `ownClients`, or starts with one
     // and ':', are Umpire's own (its inputs), and aren't offered.
     explicit MidiOutputs(uw::MidiOutput* output, std::vector<std::string> ownClients = {});
+
+    // Umpire's own inputs, as each platform names them, for `ownClients`:
+    // ALSA's clients ("Umpire", "Umpire MIDI 2.0"), and CoreMIDI's virtual
+    // inputs, which belong to no device, so their id is their bare name
+    // ("MIDI 2.0 In", "MIDI 1.0 In").
+    static std::vector<std::string> umpireOwn();
     ~MidiOutputs();
 
     MidiOutputs(const MidiOutputs&)            = delete;

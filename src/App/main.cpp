@@ -108,9 +108,7 @@ int main(int argc, char** argv) {
     // MIDI output, as its own client ("Umpire Out"), not offering Umpire's
     // inputs: a track playing into them would loop.
     std::unique_ptr<uw::PlatformMidiOutput> platformOut = uw::PlatformMidiOutput::create("Umpire Out");
-    umpire::MidiOutputs outputs(platformOut.get(), {"Umpire", "Umpire MIDI 2.0",   // ALSA's clients; CoreMIDI's names
-                                                    std::string("Umpire ") + umpire::MidiInputs::kVirtualMidi2,
-                                                    std::string("Umpire ") + umpire::MidiInputs::kVirtualMidi1});
+    umpire::MidiOutputs outputs(platformOut.get(), umpire::MidiOutputs::umpireOwn());
     // CLAP instruments as track outputs (milestone 8): JACK on Linux,
     // CoreAudio on macOS (App/PlatformAudioBackend.h). Without a backend,
     // or if it won't open, a track can still be given a plugin output; it

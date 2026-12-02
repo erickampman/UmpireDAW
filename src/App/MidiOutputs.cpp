@@ -1,6 +1,14 @@
 #include "App/MidiOutputs.h"
 
+#include "App/MidiInputs.h"
+
 namespace umpire {
+
+std::vector<std::string> MidiOutputs::umpireOwn() {
+    return {"Umpire", "Umpire MIDI 2.0",   // ALSA's clients
+            std::string("Umpire ") + MidiInputs::kVirtualMidi2, std::string("Umpire ") + MidiInputs::kVirtualMidi1,
+            MidiInputs::kVirtualMidi2, MidiInputs::kVirtualMidi1};   // CoreMIDI's virtual inputs, by name
+}
 
 MidiOutputs::MidiOutputs(uw::MidiOutput* out, std::vector<std::string> own)
     : output(out), ownClients(std::move(own)) {

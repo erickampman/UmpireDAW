@@ -251,9 +251,25 @@ int main() {
     NoInput     none;
     MidiInputs  inputs(&none);
     FakeOutput  fake;
-    MidiOutputs outputs(&fake, {"Umpire", "Umpire MIDI 2.0"});
+    MidiOutputs outputs(&fake, MidiOutputs::umpireOwn());
     check("the outputs: hardware first, and not Umpire's own input",
           outputs.choices().size() == 2 && outputs.choices()[0].id == "Synth2:in" && outputs.choices()[1].id == "Synth1:in");
+    {
+        // CoreMIDI's ids: a virtual input belongs to no device, so its id is
+        // its bare name. Umpire's own two were offered on the Mac until
+        // 2026-12-02; other apps' virtual inputs still are.
+        FakeOutput mac;
+        mac.destinations = {{"MIDI 2.0 In", "MIDI 2.0 In", true, false, uw::MidiProtocol::Midi2},
+                            {"MIDI 1.0 In", "MIDI 1.0 In", true, false, uw::MidiProtocol::Midi1},
+                            {"KeyboardEDO", "KeyboardEDO", true, false, uw::MidiProtocol::Midi2},
+                            {"PlainOldSynth", "PlainOldSynth", true, false, uw::MidiProtocol::Midi2}};
+        MidiOutputs onMac(&mac, MidiOutputs::umpireOwn());
+        check("on the Mac, Umpire's own virtual inputs aren't offered; other apps' are",
+              onMac.choices().size() == 2 && onMac.choices()[0].id == "KeyboardEDO" &&
+                  onMac.choices()[1].id == "PlainOldSynth");
+        check("nor opened", onMac.open("MIDI 2.0 In") == uw::kInvalidMidiDestination &&
+                                onMac.open("MIDI 1.0 In") == uw::kInvalidMidiDestination);
+    }
 
     FakePluginFactory pluginFactory;
     MainLoop          mainLoop;

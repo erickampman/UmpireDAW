@@ -65,7 +65,13 @@ the message until then:
 - **The choices** are the platform's destinations, hardware first, as the
   inputs' choices; Umpire's own inputs aren't offered (a track playing into
   them would loop). Umpire's output is its own pair of ALSA clients, "Umpire
-  Out" and "Umpire Out MIDI 2.0", beside the inputs' "Umpire".
+  Out" and "Umpire Out MIDI 2.0", beside the inputs' "Umpire". On the Mac,
+  CoreMIDI's virtual inputs belong to no device, so their ids are their bare
+  names: Umpire's own, "MIDI 2.0 In" and "MIDI 1.0 In", were offered until
+  2026-12-02 (found by the author), since the list left out only ALSA's
+  names; `MidiOutputs::umpireOwn()` now has both platforms' names. Other
+  apps' virtual inputs (PlainOldSynth's, KeyboardEDO's endpoint) are
+  offered, as they should be.
 - **A device that isn't there** keeps the edge: the row shows its id with
   "(not connected)" in red, and when it's connected the track plays to it.
 - **One handle per track**, even for one device: cancelling a track's
@@ -174,6 +180,14 @@ On the Linux PC (GCC 15.2, X11, kernel 7.0, the ALSA sequencer's HR timer),
 
 By the author, 2026-10-29, on the Linux PC: a track played to StageHand (its
 ALSA input) and was heard.
+
+On the Mac, 2026-12-02: `test-playback` passes in ctest, and the
+self-test's loop and output checks pass (recording.md, "Checked"). By the
+author: a fast arpeggio played back through CoreMIDI sounds even, with no
+lateness heard, though CoreMIDI still sends each event on the 10 ms tick
+it falls in (no scheduling ahead yet). The output choice listed Umpire's
+own two virtual inputs (Outputs, above), now left out; `test-playback`
+checks it with CoreMIDI's ids, and fails without the fix.
 
 ## Still to do, by the author
 
